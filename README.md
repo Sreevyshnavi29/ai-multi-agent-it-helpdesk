@@ -113,3 +113,34 @@ The agents are separate Spring components with focused responsibilities. The orc
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## React frontend
+
+The employee-facing React + Vite portal is in `frontend/`. It provides request submission, displays the backend's classification and troubleshooting response, and lists/searches/filters tickets.
+
+### Run the full application
+
+Start the Spring Boot backend in one terminal:
+
+```bash
+mvn spring-boot:run
+```
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Vite proxies `/api` calls to the backend at http://localhost:8080 during development.
+
+Build the frontend for production with:
+
+```bash
+cd frontend
+npm run build
+```
+
+The frontend currently consumes the existing deterministic Java workflow. Live LLM and RAG features remain future milestones.
