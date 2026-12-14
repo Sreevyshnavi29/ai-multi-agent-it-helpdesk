@@ -61,9 +61,40 @@ export default function App() {
         </section>
         <section className="panel tickets" id="tickets"><div className="ticket-heading"><div><label>TRACK & MANAGE</label><h2>Recent support tickets</h2><p>Keep an eye on your submitted requests.</p></div><button className="secondary" onClick={loadTickets}><RefreshCw size={14}/> Refresh</button></div>
           <div className="toolbar"><div className="search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search tickets..."/></div><div className="filters">{['ALL','OPEN','RESOLVED'].map(f=><button className={filter===f?'chosen':''} onClick={()=>setFilter(f)} key={f}>{f==='ALL'?'All tickets':f[0]+f.slice(1).toLowerCase()}</button>)}</div></div>
-          <div className="table-scroll"><table><thead><tr><th>Ticket</th><th>Issue</th><th>Category</th><th>Priority</th><th>Status</th><th>Created</th></tr></thead><tbody>
-            {loading?<tr><td colSpan="6" className="empty"><LoaderCircle className="spin"/> Loading tickets...</td>:visible.length===0?<tr><td colSpan="6" className="empty"><Ticket/><strong>No tickets found</strong><small>{tickets.length?'Try another search or filter.':'Tickets needing human support will appear here.'}</small></td></tr>:visible.map(t=><tr key={t.id}><td className="ticket-id">#{t.id}</td><td className="issue"><strong>{t.description}</strong><small>{t.employeeId}</small></td><td><span className="category">{t.category}</span></td><td><span className={'priority '+priorityClass(t.priority)}>{t.priority}</span></td><td><span className={'status '+(t.status||'').toLowerCase()}>{t.status}</span></td><td className="date-cell">{dateLabel(t.createdAt)}</td></tr>)}
-          </tbody></table></div><div className="table-foot">Showing {visible.length} of {tickets.length} tickets <span>Connected to Spring Boot API <i/></span></div>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket</th><th>Issue</th><th>Category</th><th>Priority</th><th>Status</th><th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loading ? (
+                  <tr><td colSpan="6" className="empty"><LoaderCircle className="spin" /> Loading tickets...</td></tr>
+                ) : visible.length === 0 ? (
+                  <tr>
+                    <td colSpan="6" className="empty">
+                      <Ticket />
+                      <strong>No tickets found</strong>
+                      <small>{tickets.length ? 'Try another search or filter.' : 'Tickets needing human support will appear here.'}</small>
+                    </td>
+                  </tr>
+                ) : (
+                  visible.map((t) => (
+                    <tr key={t.id}>
+                      <td className="ticket-id">#{t.id}</td>
+                      <td className="issue"><strong>{t.description}</strong><small>{t.employeeId}</small></td>
+                      <td><span className="category">{t.category}</span></td>
+                      <td><span className={'priority ' + priorityClass(t.priority)}>{t.priority}</span></td>
+                      <td><span className={'status ' + (t.status || '').toLowerCase()}>{t.status}</span></td>
+                      <td className="date-cell">{dateLabel(t.createdAt)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+          <div className="table-foot">Showing {visible.length} of {tickets.length} tickets <span>Connected to Spring Boot API <i/></span></div>
         </section>
         <footer>© {new Date().getFullYear()} Resolve IT Helpdesk <span>Built with React + Spring Boot</span></footer>
       </div>
