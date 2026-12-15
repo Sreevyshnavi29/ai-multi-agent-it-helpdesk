@@ -54,7 +54,20 @@ export default function App() {
         </section>
         <section className="columns">
           <div className="panel" id="support"><div className="panel-title"><div><label>AI-POWERED ASSISTANCE</label><h2>What do you need help with?</h2><p>Describe your issue. Our helpdesk assistant will find the right next step.</p></div><span className="bot"><Bot/></span></div>
-            <form onSubmit={submit}><label htmlFor="employee">Employee ID</label><input id="employee" value={employeeId} onChange={e=>setEmployeeId(e.target.value)} required/><label htmlFor="issue">Describe your issue</label><textarea id="issue" rows="5" value={description} onChange={e=>setDescription(e.target.value)} placeholder="Example: I can't connect to the company VPN from home..." required/><div className="form-foot"><span><ShieldCheck size={15}/> Your request is handled securely</span><button className="primary" disabled={sending}>{sending?<><LoaderCircle className="spin"/> Sending...</>:<>Submit request <Send size={15}/></>}</button></div></form>
+            <form className="rq-form" onSubmit={submit}>
+              <div className="rq-field">
+                <label htmlFor="employee">Employee ID</label>
+                <input id="employee" value={employeeId} onChange={e=>setEmployeeId(e.target.value)} placeholder="e.g. EMP-1001" required/>
+              </div>
+              <div className="rq-field">
+                <label htmlFor="issue">Describe your issue</label>
+                <textarea id="issue" rows="5" value={description} onChange={e=>setDescription(e.target.value)} placeholder="Example: I can't connect to the company VPN from home..." required/>
+              </div>
+              <div className="rq-footer">
+                <span className="rq-secure"><ShieldCheck size={15}/> Your request is handled securely</span>
+                <button className="primary" disabled={sending}>{sending?<><LoaderCircle className="spin"/> Sending...</>:<>Submit request <Send size={15}/></>}</button>
+              </div>
+            </form>
             {result && <div className="result"><div className="result-head"><CheckCircle2/><div><strong>Request analyzed</strong><small>{result.ticketCreated?'Support ticket #'+result.ticketId+' created':'Self-service guidance is ready'}</small></div></div><div className="pills"><span>{result.category}</span><b className={priorityClass(result.priority)}>{result.priority} priority</b></div>{result.knowledgeArticleTitle && <p className="article">Knowledge article: <strong>{result.knowledgeArticleTitle}</strong></p>}{result.troubleshootingSteps?.length>0 && <ol>{result.troubleshootingSteps.map((s,i)=><li key={i}>{s}</li>)}</ol>}</div>}
           </div>
           <div className="right"><div className="panel quick"><label>SELF SERVICE</label><h2>Quick help</h2><Quick icon={<Wifi/>} title="VPN & connectivity" sub="Connection and remote access" onClick={()=>setDescription('I cannot connect to the company VPN from home.')}/><Quick icon={<ShieldCheck/>} title="Account & access" sub="Password, login and permissions" onClick={()=>setDescription('I cannot access my company account.')}/><Quick icon={<Activity/>} title="Application issue" sub="Software errors and performance" onClick={()=>setDescription('An application is not working as expected.')}/><button className="link" onClick={()=>go('support')}>Explore support options <ArrowUpRight size={14}/></button></div><div className="tip"><Bot/><div><strong>Tip: Be specific</strong><p>Include the app name, what you were trying to do, and any error message you saw.</p></div></div></div>
